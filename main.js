@@ -461,6 +461,206 @@ function embaralhar(array) {
     }
 }
 
+// Selecionar três eventos diferentes para a rodada
+function selecionarCartasEvento() {
+    const config = configEventosPorModulo[moduloAtual];
+
+    if (!config) {
+        console.error(`Configuração do módulo ${moduloAtual} não encontrada.`);
+        return [];
+    }
+
+    // Criar o conjunto de eventos configurados para o módulo.
+    // Perguntas não são cartas, pois agora toda casa já apresenta uma pergunta.
+    const eventosDisponiveis = criarPoolEventos(config)
+        .filter(evento => evento.type !== 'quiz');
+
+    const cartasSelecionadas = [];
+
+    while (cartasSelecionadas.length < 3 && eventosDisponiveis.length > 0) {
+        const indice = Math.floor(Math.random() * eventosDisponiveis.length);
+
+        // Escolher um evento aleatório.
+        const evento = eventosDisponiveis[indice];
+
+        cartasSelecionadas.push({ ...evento });
+
+        // Remover todas as cópias desse tipo para impedir
+        // que duas cartas iguais apareçam na mesma rodada.
+        for (let i = eventosDisponiveis.length - 1; i >= 0; i--) {
+            if (eventosDisponiveis[i].type === evento.type) {
+                eventosDisponiveis.splice(i, 1);
+            }
+        }
+    }
+
+    // Embaralhar a posição das três cartas.
+    embaralhar(cartasSelecionadas);
+
+    return cartasSelecionadas;
+}
+
+// Aplicar o efeito da carta escolhida
+async function aplicarEventoCarta(evento) {
+    let mensagem = evento.msg || "Evento aplicado!";
+
+    if (evento.type === 'luck' || evento.type === 'badLuck') {
+        await movePlayer(evento.val);
+    }
+
+    else if (evento.type === 'ganhaVida') {
+        if (jogador.vidas < MAX_VIDAS) {
+            jogador.vidas = Math.min(MAX_VIDAS, jogador.vidas + 1);
+        } else {
+            mensagem = "Você já possui o máximo de vidas!";
+        }
+    }
+
+    else if (evento.type === 'perdeVida') {
+        jogador.vidas = Math.max(0, jogador.vidas - 1);
+
+        if (jogador.vidas <= 0) {
+            atualizarStatus("GAME OVER!");
+            alert("GAME OVER!");
+            location.reload();
+            return;
+        }
+    }
+
+    else if (evento.type === 'ganhaEliminar') {
+        if (jogador.ajudas.eliminar < MAX_AJUDA) {
+            jogador.ajudas.eliminar = Math.min(
+                MAX_AJUDA,
+                jogador.ajudas.eliminar + 1
+            );
+        } else {
+            mensagem = "Você já possui o máximo de ajudas Eliminar!";
+        }
+    }
+
+    else if (evento.type === 'ganhaPular') {
+        if (jogador.ajudas.pular < MAX_AJUDA) {
+            jogador.ajudas.pular = Math.min(
+                MAX_AJUDA,
+                jogador.ajudas.pular + 1
+            );
+        } else {
+            mensagem = "Você já possui o máximo de ajudas Pular!";
+        }
+    }
+
+    else if (evento.type === 'perdeAjuda') {
+        perderAjudaAleatoria();
+    }
+
+    else if (evento.type === 'perdeTodasAjudas') {
+        jogador.ajudas.eliminar = 0;
+        jogador.ajudas.pular = 0;
+    }
+
+    else if (evento.type === 'aumentaPeso') {
+        if (pesoAtual < PESO_MAX) {
+            pesoAtual = Math.min(PESO_MAX, pesoAtual + PASSO_PESO);
+        } else {
+            mensagem = "O peso das perguntas já está no máximo!";
+        }
+    }
+
+    else if (evento.type === 'diminuiPeso') {
+        if (pesoAtual > PESO_MIN) {
+            pesoAtual = Math.max(PESO_MIN, pesoAtual - PASSO_PESO);
+        } else {
+            mensagem = "O peso das perguntas já está no mínimo!";
+        }
+    }
+
+    atualizarStatus(mensagem);
+    salvarEstado();
+
+    alert(mensagem);
+}
+
+// Exibir as três cartas e aguardar a escolha do jogador
+function escolherCartaEvento() {
+    return new Promise(resolve => {
+        const overlay = document.getElementById('event-cards-overlay');
+        const container = document.getElementById('event-cards-container');
+        const btnPular = document.getElementById('skip-event-cards');
+
+        if (!overlay || !container || !btnPular) {
+            console.error("Elementos das cartas não encontrados.");
+            resolve();
+            return;
+        }
+
+        const cartas = selecionarCartasEvento();
+
+        if (cartas.length === 0) {
+            resolve();
+            return;
+        }
+
+        container.innerHTML = "";
+
+        let escolhaRealizada = false;
+
+        function finalizarEscolha() {
+            overlay.hidden = true;
+            overlay.style.display = 'none';
+        }
+
+        cartas.forEach((evento, indice) => {
+            const carta = document.createElement('button');
+
+            carta.type = 'button';
+            carta.classList.add('event-card');
+            carta.setAttribute('aria-label', `Abrir carta ${indice + 1}`);
+
+            carta.innerHTML = `
+                <span class="event-card-icon">?</span>
+                <span class="event-card-label">Carta ${indice + 1}</span>
+            `;
+
+            carta.addEventListener('click', async () => {
+                if (escolhaRealizada) return;
+
+                escolhaRealizada = true;
+
+                container.querySelectorAll('button').forEach(botao => {
+                    botao.disabled = true;
+                });
+
+                btnPular.disabled = true;
+
+                finalizarEscolha();
+
+                await aplicarEventoCarta(evento);
+
+                resolve();
+            });
+
+            container.appendChild(carta);
+        });
+
+        btnPular.disabled = false;
+
+        btnPular.onclick = () => {
+            if (escolhaRealizada) return;
+
+            escolhaRealizada = true;
+
+            finalizarEscolha();
+
+            atualizarStatus("Você decidiu não abrir nenhuma carta.");
+
+            resolve();
+        };
+
+        overlay.hidden = false;
+        overlay.style.display = 'flex';
+    });
+}
+
 function gerarCasasEspeciaisControladas(totalCasas, config) {
     const eventosPool = criarPoolEventos(config);
     embaralhar(eventosPool);
@@ -482,68 +682,77 @@ function gerarCasasEspeciaisControladas(totalCasas, config) {
 }
 
 function mostrarFeedbackErro(pergunta) {
-  const titulo = document.getElementById("modal-title");
-  const msg = document.getElementById("modal-msg");
-  const optsDiv = document.getElementById("modal-opts");
-  const helpDiv = document.getElementById("modal-help");
+    return new Promise(resolve => {
+        const titulo = document.getElementById("modal-title");
+        const msg = document.getElementById("modal-msg");
+        const optsDiv = document.getElementById("modal-opts");
+        const helpDiv = document.getElementById("modal-help");
 
-  titulo.innerText = "Resposta Incorreta!";
-  msg.innerText = `A alternativa certa é: ${pergunta.opcoes[pergunta.correta]}.`;
+        titulo.innerText = "Resposta Incorreta!";
+        msg.innerText = `A alternativa certa é: ${pergunta.opcoes[pergunta.correta]}.`;
 
-  optsDiv.innerHTML = "";
-  helpDiv.innerHTML = "";
+        optsDiv.innerHTML = "";
+        helpDiv.innerHTML = "";
 
-  const btn = document.createElement("button");
-  btn.innerText = "Entendi, continuar";
-  btn.onclick = () => {
-    if (modalOverlay) {
-      modalOverlay.hidden = true;
-      modalOverlay.style.display = "none";
-    }
-  };
+        const btn = document.createElement("button");
+        btn.innerText = "Entendi, continuar";
 
-  optsDiv.appendChild(btn);
+        btn.onclick = () => {
+            if (modalOverlay) {
+                modalOverlay.hidden = true;
+                modalOverlay.style.display = "none";
+            }
 
-  if (modalOverlay) {
-    modalOverlay.hidden = false;
-    modalOverlay.style.display = "flex";
-  }
+            resolve();
+        };
+
+        optsDiv.appendChild(btn);
+
+        if (modalOverlay) {
+            modalOverlay.hidden = false;
+            modalOverlay.style.display = "flex";
+        }
+    });
 }
 
 function mostrarFeedbackAcerto(pergunta, base, bonus, total) {
-  const titulo = document.getElementById("modal-title");
-  const msg = document.getElementById("modal-msg");
-  const optsDiv = document.getElementById("modal-opts");
-  const helpDiv = document.getElementById("modal-help");
+    return new Promise(resolve => {
+        const titulo = document.getElementById("modal-title");
+        const msg = document.getElementById("modal-msg");
+        const optsDiv = document.getElementById("modal-opts");
+        const helpDiv = document.getElementById("modal-help");
 
-  titulo.innerText = "Resposta correta!";
+        titulo.innerText = "Resposta correta!";
 
-  msg.innerHTML = `
-    <p><strong>Parabéns!</strong></p>
-    <p>Você ganhou <strong>${total} pts</strong> — Base: ${base} pts · Peso: x${pesoAtual.toFixed(1)}${bonus > 0 ? ` · Bônus sequência: +${bonus} pts` : ''}.</p>
-    <p>Sequência atual: <strong>${streak}</strong></p>
-  `;
+        msg.innerHTML = `
+            <p><strong>Parabéns!</strong></p>
+            <p>Você ganhou <strong>${total} pts</strong> — Base: ${base} pts · Peso: x${pesoAtual.toFixed(1)}${bonus > 0 ? ` · Bônus sequência: +${bonus} pts` : ''}.</p>
+            <p>Sequência atual: <strong>${streak}</strong></p>
+        `;
 
-  optsDiv.innerHTML = "";
-  helpDiv.innerHTML = "";
+        optsDiv.innerHTML = "";
+        helpDiv.innerHTML = "";
 
-  const btn = document.createElement("button");
-  btn.innerText = "Continuar";
-  btn.onclick = () => {
-    if (modalOverlay) {
-      modalOverlay.hidden = true;
-      modalOverlay.style.display = "none";
-    }
-  };
+        const btn = document.createElement("button");
+        btn.innerText = "Continuar";
 
-  optsDiv.appendChild(btn);
+        btn.onclick = () => {
+            if (modalOverlay) {
+                modalOverlay.hidden = true;
+                modalOverlay.style.display = "none";
+            }
 
-  if (modalOverlay) {
-    modalOverlay.hidden = false;
-    modalOverlay.style.display = 'flex';
-  }
+            resolve();
+        };
+
+        optsDiv.appendChild(btn);
+
+        if (modalOverlay) {
+            modalOverlay.hidden = false;
+            modalOverlay.style.display = 'flex';
+        }
+    });
 }
-
 // Função para rastrear desempenho
 function rastrearDesempenho(pergunta, acertou) {
   // Incrementar total de perguntas
@@ -597,9 +806,6 @@ function rastrearDesempenho(pergunta, acertou) {
     maiorStreak = streak;
   }
 }
-
-
-
 // 2. ELEMENTOS DO DOM
 let boardEl;
 let playerEl;
@@ -770,6 +976,7 @@ btnDice.onclick = async () => {
     atualizarStatus(`Você tirou ${dado}`);
     await movePlayer(dado);
     await runQuiz();
+    await escolherCartaEvento();
 
     btnDice.disabled = false;
 };
@@ -930,10 +1137,6 @@ else if (evento.type === 'loja') {
     }
     salvarEstado();
 }
-
-
-
-
 // Quiz
 function runQuiz() {
     return new Promise(resolve => {
@@ -950,8 +1153,6 @@ const q = pool.splice(index, 1)[0]; // REMOVE a pergunta usada
         const optsDiv = document.getElementById('modal-opts');
         const helpDiv = document.getElementById('modal-help');
 
-
-
         optsDiv.innerHTML = "";
         helpDiv.innerHTML = "";
 
@@ -959,9 +1160,6 @@ const q = pool.splice(index, 1)[0]; // REMOVE a pergunta usada
             modalOverlay.hidden = false;
             modalOverlay.style.display = 'flex';
         }
-
-
-
         // AJUDAS
         if (jogador.ajudas.eliminar > 0) {
             const btn = document.createElement('button');
@@ -1030,7 +1228,7 @@ const q = pool.splice(index, 1)[0]; // REMOVE a pergunta usada
                   );
                   salvarEstado();
 
-                  mostrarFeedbackAcerto(q, base, bonus, total);
+                  await mostrarFeedbackAcerto(q, base, bonus, total);
                 } else {
                     streak = 0;
                     jogador.vidas--;
@@ -1040,7 +1238,7 @@ const q = pool.splice(index, 1)[0]; // REMOVE a pergunta usada
 
                     errosPorMateria[materia] = (errosPorMateria[materia] || 0) + 1;
 
-                    mostrarFeedbackErro(q);
+                    await mostrarFeedbackErro(q);
 
                     if (jogador.vidas <= 0) {
                         alert("GAME OVER!");
