@@ -576,8 +576,6 @@ async function aplicarEventoCarta(evento) {
 
     atualizarStatus(mensagem);
     salvarEstado();
-
-    alert(mensagem);
 }
 
 // Exibir as três cartas e aguardar a escolha do jogador
@@ -614,6 +612,8 @@ function escolherCartaEvento() {
 
             carta.type = 'button';
             carta.classList.add('event-card');
+            carta.style.setProperty('--card-index', indice);
+
             carta.setAttribute('aria-label', `Abrir carta ${indice + 1}`);
 
             carta.innerHTML = `
@@ -626,12 +626,27 @@ function escolherCartaEvento() {
 
                 escolhaRealizada = true;
 
+                // Impedir que outras cartas sejam selecionadas.
                 container.querySelectorAll('button').forEach(botao => {
                     botao.disabled = true;
                 });
 
                 btnPular.disabled = true;
 
+                // Revelar o conteúdo da carta escolhida.
+                carta.classList.add('is-revealed');
+                carta.setAttribute('aria-label', 'Evento revelado');
+
+                const textoEvento = document.createElement('span');
+                textoEvento.classList.add('event-card-reveal-text');
+                textoEvento.textContent = evento.msg || 'Evento revelado!';
+
+                carta.replaceChildren(textoEvento);
+
+                // Aguardar a animação de revelação.
+                await new Promise(resolve => setTimeout(resolve, 1200));
+
+                // Fechar as cartas e aplicar o evento.
                 finalizarEscolha();
 
                 await aplicarEventoCarta(evento);
@@ -655,9 +670,20 @@ function escolherCartaEvento() {
 
             resolve();
         };
-
+        // Exibir a janela antes de iniciar as animações.
         overlay.hidden = false;
         overlay.style.display = 'flex';
+
+        // Iniciar a distribuição depois que a janela estiver visível.
+        requestAnimationFrame(() => {
+            const cartasDOM = container.querySelectorAll('.event-card');
+
+            cartasDOM.forEach((carta, indice) => {
+                setTimeout(() => {
+                    carta.classList.add('is-dealt');
+                }, indice * 450);
+            });
+        });
     });
 }
 
