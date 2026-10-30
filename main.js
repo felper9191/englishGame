@@ -40,7 +40,6 @@ const PASSO_PESO = 0.5;
 const MAX_VIDAS = 5;
 const MAX_AJUDA = 3;
 
-
 // Estado do jogador
 const jogador = {
     vidas: 3,
@@ -50,9 +49,6 @@ const jogador = {
         pular: 0
     }
 };
-
-
-let casasEspeciais = {};
 
 const configEventosPorModulo = {
   1: { quiz: 22,
@@ -346,7 +342,6 @@ function salvarEstado() {
           perguntasRestantes.map(pergunta => ({ ...pergunta }))
         ])
       ),
-      casasEspeciais: { ...casasEspeciais }
     };
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
@@ -393,7 +388,6 @@ function carregarEstado() {
         : [];
     });
 
-    casasEspeciais = estado.casasEspeciais ? { ...estado.casasEspeciais } : {};
     return true;
   } catch (error) {
     console.warn('Não foi possível carregar o estado salvo:', error);
@@ -413,62 +407,31 @@ function limparEstadoSalvo() {
 function criarPoolEventos(config) {
     const pool = [];
 
-
-
-
     for (const tipo in config) {
         for (let i = 0; i < config[tipo]; i++) {
-
-
-
-
             if (tipo === 'quiz')
                 pool.push({ type: 'quiz' });
-
-
-
 
             if (tipo === 'avancar')
                 pool.push({ type: 'luck', val: 2, msg: "Sorte! Avance 2." });
 
-
-
-
             if (tipo === 'voltar')
                 pool.push({ type: 'badLuck', val: -3, msg: "Azar! Volte 3." });
-
-
-
 
             if (tipo === 'ganhaVida')
                 pool.push({ type: 'ganhaVida', msg: "Você ganhou 1 vida!" });
 
-
-
-
             if (tipo === 'perdeVida')
                 pool.push({ type: 'perdeVida', msg: "Você perdeu 1 vida!" });
-
-
-
 
             if (tipo === 'ganhaEliminar')
                 pool.push({ type: 'ganhaEliminar', msg: "Ajuda: eliminar 2 alternativas!" });
 
-
-
-
             if (tipo === 'ganhaPular')
                 pool.push({ type: 'ganhaPular', msg: "Ajuda: pular pergunta!" });
 
-
-
-
             if (tipo === 'perdeAjuda')
                 pool.push({ type: 'perdeAjuda', msg: "Você perdeu uma ajuda!" });
-
-
-
 
             if (tipo === 'perdeTodasAjudas')
                 pool.push({ type: 'perdeTodasAjudas', msg: "Você perdeu todas as ajudas!" });
@@ -491,7 +454,6 @@ if (tipo === 'diminuiPeso')
     return pool;
 }
 
-
 function embaralhar(array) {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -499,19 +461,12 @@ function embaralhar(array) {
     }
 }
 
-
 function gerarCasasEspeciaisControladas(totalCasas, config) {
     const eventosPool = criarPoolEventos(config);
     embaralhar(eventosPool);
 
-
-
-
     const especiais = {};
     const usadas = new Set();
-
-
-
 
     eventosPool.forEach(evento => {
         let pos;
@@ -519,15 +474,9 @@ function gerarCasasEspeciaisControladas(totalCasas, config) {
             pos = Math.floor(Math.random() * (totalCasas - 2)) + 1;
         } while (usadas.has(pos));
 
-
-
-
         usadas.add(pos);
         especiais[pos] = { ...evento };
     });
-
-
-
 
     return especiais;
 }
@@ -720,7 +669,6 @@ function reiniciarJogo() {
 
   limparEstadoSalvo();
   inicializarPoolPerguntas(moduloAtual);
-  casasEspeciais = gerarCasasEspeciaisControladas(totalCells, configEventosPorModulo[moduloAtual]);
   createBoard();
   setTimeout(updatePlayerPos, 100);
 
@@ -728,8 +676,6 @@ function reiniciarJogo() {
   atualizarStatus('Novo jogo iniciado! Clique no dado para começar.');
   fecharTelaInicial();
 }
-
-
 // 3. INICIALIZAR
 function init() {
   boardEl = document.getElementById('board');
@@ -818,72 +764,45 @@ function init() {
   window.addEventListener('beforeunload', salvarEstado);
   window.addEventListener('pagehide', salvarEstado);
 
-  btnDice.onclick = async () => {
+btnDice.onclick = async () => {
     btnDice.disabled = true;
     const dado = Math.floor(Math.random() * 6) + 1;
-
     atualizarStatus(`Você tirou ${dado}`);
-
     await movePlayer(dado);
-    await processarCasaEspecial();
+    await runQuiz();
 
     btnDice.disabled = false;
-  };
+};
 
   if (!poolPerguntasPorModulo[moduloAtual] || poolPerguntasPorModulo[moduloAtual].length === 0) {
     inicializarPoolPerguntas(moduloAtual);
-  }
-
-  if (!casasEspeciais || Object.keys(casasEspeciais).length === 0) {
-    casasEspeciais = gerarCasasEspeciaisControladas(totalCells, configEventosPorModulo[moduloAtual]);
   }
 
   createBoard();
   setTimeout(updatePlayerPos, 100);
   mostrarTelaInicial();
 }
-
-
 // Criar tabuleiro
 function createBoard() {
     boardEl.innerHTML = "";
+
     for (let i = 0; i < totalCells; i++) {
         const cell = document.createElement('div');
+
         cell.classList.add('cell');
         cell.id = 'c' + i;
 
-
-
-        if (i === 0) cell.innerText = "Início";
-        else if (i === totalCells - 1) cell.innerText = "FIM";
-        else cell.innerText = i;
-
-
-        // Marcar casas especiais
-if (casasEspeciais[i]) {
-    const tipo = casasEspeciais[i].type;
-
-
-    cell.classList.add('special');
-
-
-    if (classePorEvento[tipo]) {
-        cell.classList.add(classePorEvento[tipo]);
-    }
-
-
-    // Ícone visual
-    if (tipo === 'quiz') cell.innerText += " ?";
-    else cell.innerText += " !";
-}
-
+        if (i === 0) {
+            cell.innerText = "Início";
+        } else if (i === totalCells - 1) {
+            cell.innerText = "FIM";
+        } else {
+            cell.innerText = i;
+        }
 
         boardEl.appendChild(cell);
     }
 }
-
-
-
 // Atualiza posição
 function updatePlayerPos() {
     const cell = document.getElementById('c' + playerPos);
@@ -935,7 +854,6 @@ async function movePlayer(steps) {
         abrirLoja();
         inicializarPoolPerguntas(moduloAtual);
         playerPos = 0;
-        casasEspeciais = gerarCasasEspeciaisControladas(totalCells, configEventosPorModulo[moduloAtual]);
         createBoard();
         setTimeout(updatePlayerPos, 100);
     }

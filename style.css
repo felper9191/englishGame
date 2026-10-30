@@ -109,23 +109,6 @@ button:focus{outline:3px solid rgba(37,99,235,0.14);outline-offset:2px}
   box-shadow:inset 0 -4px 8px rgba(0,0,0,0.06);
 }
 
-/* Legend */
-.legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.cardEvento{border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.02);color:var(--card);font-weight:600}
-.cell.special{font-weight:800;border:2px solid rgba(0,0,0,0.2)}
-
-/* Color variants */
-.cell-quiz{background:#6a5acd;color:white}
-.cell-luck{background:var(--success);color:white}
-.cell-badluck{background:var(--danger);color:white}
-.cell-vida{background:#ff6584;color:white}
-.cell-perde-vida{background:#991b1b;color:white}
-.ajuda-pular{background:#ee1be3;color:white}
-.ajuda-eliminar{background:#84cc16;color:white}
-.cell-perde-ajuda{background:#f97316;color:white}
-.cell-perde-todas{background:#b3b5b8;color:white}
-.cell-peso-up{background:#06b6d4;color:#032;}
-.cell-peso-down{background:#f5d442;color:white}
 .start{background:var(--success);color:#fff}
 .end{background:var(--danger);color:#fff}
 
