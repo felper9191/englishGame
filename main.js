@@ -574,7 +574,7 @@ async function aplicarEventoCarta(evento) {
         }
     }
 
-    atualizarStatus(mensagem);
+    mostrarNotificacaoEvento(evento.type, mensagem);
     salvarEstado();
 }
 // Identidade visual de cada tipo de evento
@@ -630,6 +630,53 @@ const identidadeEventos = {
         icone: '⬇️'
     }
 };
+
+function mostrarNotificacaoEvento(tipo, mensagem) {
+    const container = document.getElementById('event-notifications');
+
+    if (!container) {
+        console.error('Área de notificações não encontrada.');
+        return;
+    }
+
+    const identidade = identidadeEventos[tipo] || {
+        categoria: 'neutral',
+        titulo: 'Evento especial',
+        icone: '❔'
+    };
+
+    // Criar a notificação.
+    const notificacao = document.createElement('div');
+
+    notificacao.classList.add(
+        'event-notification',
+        `event-notification--${identidade.categoria}`
+    );
+
+    // Criar o ícone.
+    const icone = document.createElement('span');
+    icone.classList.add('event-notification-icon');
+    icone.textContent = identidade.icone;
+
+    // Criar a mensagem.
+    const texto = document.createElement('span');
+    texto.classList.add('event-notification-message');
+    texto.textContent = mensagem;
+
+    // Montar a notificação.
+    notificacao.append(icone, texto);
+    container.appendChild(notificacao);
+
+    // Remover depois de alguns segundos.
+    setTimeout(() => {
+        notificacao.classList.add('is-leaving');
+
+        notificacao.addEventListener('animationend', () => {
+            notificacao.remove();
+        }, { once: true });
+
+    }, 3500);
+}
 // Exibir as três cartas e aguardar a escolha do jogador
 function escolherCartaEvento() {
     return new Promise(resolve => {
