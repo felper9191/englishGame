@@ -263,7 +263,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
 @media (max-width:640px){
   :root{--cell-size:44px;--gap:6px}
   .page-header{flex-direction: column;}
-  h1{font-size:18px}
+  h1{font-size:1.8rem}
   #board{
   display:grid;
   grid-template-columns:repeat(6,var(--cell-size));
@@ -386,7 +386,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
   }
 
   .event-card-label {
-    font-size: 0.72rem;
+    font-size: 1rem;
   }
   .event-card.is-revealed {
     gap: 8px;
@@ -394,7 +394,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
   }
 
   .event-card-reveal-text {
-      font-size: 0.8rem;
+      font-size: 1rem;
       padding: 4px;
   }
 }
