@@ -464,8 +464,8 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
 .event-card-reveal-text {
     display: block;
     padding: 6px;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: 0.85rem;
+    font-weight: 700;
     line-height: 1.4;
     text-align: center;
     overflow-wrap: anywhere;
@@ -480,15 +480,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
     opacity: 1;
 }
 
-.event-card-reveal-text {
-    display: block;
-    padding: 8px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    line-height: 1.4;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
+
 
 @media (prefers-reduced-motion: reduce) {
     .event-card,
