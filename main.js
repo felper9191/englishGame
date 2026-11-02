@@ -437,17 +437,17 @@ function criarPoolEventos(config) {
                 pool.push({ type: 'perdeTodasAjudas', msg: "Você perdeu todas as ajudas!" });
                
             if (tipo === 'aumentaPeso')
-  pool.push({
-    type: 'aumentaPeso',
-    msg: "Peso das perguntas aumentado"
-  });
+                pool.push({
+                  type: 'aumentaPeso',
+                  msg: "Peso das perguntas aumentado"
+                });
 
 
-if (tipo === 'diminuiPeso')
-  pool.push({
-    type: 'diminuiPeso',
-    msg: "Peso das perguntas diminuído"
-  });
+            if (tipo === 'diminuiPeso')
+                pool.push({
+                  type: 'diminuiPeso',
+                  msg: "Peso das perguntas diminuído"
+                });
 
         }
     }
@@ -577,7 +577,59 @@ async function aplicarEventoCarta(evento) {
     atualizarStatus(mensagem);
     salvarEstado();
 }
-
+// Identidade visual de cada tipo de evento
+const identidadeEventos = {
+    ganhaVida: {
+        categoria: 'positive',
+        titulo: 'Vida extra',
+        icone: '❤️'
+    },
+    ganhaEliminar: {
+        categoria: 'positive',
+        titulo: 'Ajuda Eliminar',
+        icone: '🎯'
+    },
+    ganhaPular: {
+        categoria: 'positive',
+        titulo: 'Ajuda Pular',
+        icone: '⏭️'
+    },
+    aumentaPeso: {
+        categoria: 'positive',
+        titulo: 'Peso aumentado',
+        icone: '⭐'
+    },
+    perdeVida: {
+        categoria: 'negative',
+        titulo: 'Perdeu uma vida',
+        icone: '💔'
+    },
+    perdeAjuda: {
+        categoria: 'negative',
+        titulo: 'Perdeu uma ajuda',
+        icone: '❌'
+    },
+    perdeTodasAjudas: {
+        categoria: 'negative',
+        titulo: 'Perdeu todas as ajudas',
+        icone: '⚠️'
+    },
+    diminuiPeso: {
+        categoria: 'negative',
+        titulo: 'Peso reduzido',
+        icone: '📉'
+    },
+    luck: {
+        categoria: 'movement',
+        titulo: 'Avanço',
+        icone: '⬆️'
+    },
+    badLuck: {
+        categoria: 'movement',
+        titulo: 'Recuo',
+        icone: '⬇️'
+    }
+};
 // Exibir as três cartas e aguardar a escolha do jogador
 function escolherCartaEvento() {
     return new Promise(resolve => {
@@ -634,17 +686,39 @@ function escolherCartaEvento() {
                 btnPular.disabled = true;
 
                 // Revelar o conteúdo da carta escolhida.
-                carta.classList.add('is-revealed');
-                carta.setAttribute('aria-label', 'Evento revelado');
+                // Identificar visualmente o evento.
+                const identidade = identidadeEventos[evento.type] || {
+                    categoria: 'neutral',
+                    titulo: 'Evento especial',
+                    icone: '❔'
+                };
 
+                // Revelar a carta.
+                carta.classList.add(
+                    'is-revealed',
+                    `event-card--${identidade.categoria}`
+                );
+
+                carta.setAttribute(
+                    'aria-label',
+                    `${identidade.titulo}: ${evento.msg || 'Evento revelado!'}`
+                );
+
+                // Criar o ícone.
+                const icone = document.createElement('span');
+                icone.classList.add('event-card-icon');
+                icone.textContent = identidade.icone;
+
+                // Criar a descrição.
                 const textoEvento = document.createElement('span');
                 textoEvento.classList.add('event-card-reveal-text');
                 textoEvento.textContent = evento.msg || 'Evento revelado!';
 
-                carta.replaceChildren(textoEvento);
+                // Inserir os elementos na carta.
+                carta.replaceChildren(icone, textoEvento);
 
                 // Aguardar a animação de revelação.
-                await new Promise(resolve => setTimeout(resolve, 1200));
+                await new Promise(resolve => setTimeout(resolve, 1400));
 
                 // Fechar as cartas e aplicar o evento.
                 finalizarEscolha();

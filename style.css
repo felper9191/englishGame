@@ -376,6 +376,15 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
   .event-card-label {
     font-size: 0.72rem;
   }
+  .event-card.is-revealed {
+    gap: 8px;
+    padding: 8px 5px;
+  }
+
+  .event-card-reveal-text {
+      font-size: 0.68rem;
+      padding: 2px;
+  }
 }
 
 /* Animação de distribuição das cartas */
@@ -425,11 +434,41 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
     animation-delay: 0ms;
 }
 
+/* Estilo geral da carta revelada */
 .event-card.is-revealed {
-    background: linear-gradient(145deg, #92400e, #78350f);
-    border-color: var(--gold);
     animation: card-reveal 0.7s ease;
     cursor: default;
+    gap: 12px;
+    padding: 12px 8px;
+}
+
+/* Eventos positivos */
+.event-card--positive {
+    background: linear-gradient(145deg, #166534, #14532d);
+    border-color: #4ade80;
+}
+
+/* Eventos negativos */
+.event-card--negative {
+    background: linear-gradient(145deg, #f02222, #bd0c0c);
+    border-color: #f87171;
+}
+
+/* Eventos de movimentação */
+.event-card--movement {
+    background: linear-gradient(145deg, #1e40af, #172554);
+    border-color: #60a5fa;
+}
+
+/* Descrição do evento */
+.event-card-reveal-text {
+    display: block;
+    padding: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .event-card:disabled {
