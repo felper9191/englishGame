@@ -66,14 +66,14 @@ const configEventosPorModulo = {
   2: { quiz: 20,
     avancar: 4,
     voltar: 4,
-    ganhaVida: 3,
+    ganhaVida: 4,
     perdeVida: 3,
     ganhaEliminar: 4,
-    ganhaPular: 3,
-    perdeAjuda: 3,
-    perdeTodasAjudas: 1,
-    aumentaPeso: 2,
-    diminuiPeso: 2,
+    ganhaPular: 4,
+    perdeAjuda: 4,
+    perdeTodasAjudas: 3,
+    aumentaPeso: 4,
+    diminuiPeso: 4,
 },
   3: { quiz: 20,
     avancar: 4,
@@ -575,7 +575,7 @@ async function aplicarEventoCarta(evento) {
     }
 
     mostrarNotificacaoEvento(evento.type, mensagem);
-    salvarEstado();
+    atualizarStatus();
 }
 // Identidade visual de cada tipo de evento
 const identidadeEventos = {
@@ -1584,4 +1584,3 @@ window.abrirModalSaida = abrirModalSaida;
 window.fecharModalSaida = fecharModalSaida;
 window.voltarAoMenuInicial = voltarAoMenuInicial;
 window.sairDaAplicacao = sairDaAplicacao;
-

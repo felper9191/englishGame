@@ -13,7 +13,7 @@
   --gap:8px;
 }
 
-*{box-sizing:border-box}
+*{box-sizing:border-box;font-size: min(16px, 1rem);}
 html{font-size:16px;scroll-behavior:smooth}
 html,body{height:100%}
 body{
@@ -62,7 +62,7 @@ h1{margin:0;color:var(--gold);font-size:clamp(1.65rem,2.8vw,3rem);font-weight:80
   width:100%;
   max-width:100%;
 }
-.controls p{margin:0;font-size:14px;color:var(--muted);max-width:240px;line-height:1.4}
+.controls p{margin:0;font-size:18px;color:var(--muted);max-width:240px;line-height:1.4}
 .status-items{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .status-item{background:rgba(255,255,255,0.06);padding:8px 12px;border-radius:12px;font-weight:700;color:var(--card);font-size:13px;min-width:110px}
 
@@ -156,7 +156,7 @@ button:focus{outline:3px solid rgba(37,99,235,0.14);outline-offset:2px}
 .home-card{width:min(760px,94vw);background:linear-gradient(145deg,rgba(15,23,42,0.96),rgba(30,41,59,0.94));border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:28px;box-shadow:0 30px 80px rgba(2,6,23,0.45);display:flex;flex-direction:column;gap:18px}
 .home-card h2{margin:0;color:var(--gold);font-size:clamp(2rem,3vw,2.8rem)}
 .home-subtitle{margin:0;color:var(--muted);font-size:1rem;line-height:1.6;max-width:620px}
-.home-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.home-stats{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:12px}
 .home-stat-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .home-stat-card strong{font-size:1.4rem;color:var(--card)}
 .home-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
@@ -166,7 +166,7 @@ button:focus{outline:3px solid rgba(37,99,235,0.14);outline-offset:2px}
 .home-tip{margin:0;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.2);color:#d1fae5;font-size:0.95rem}
 .modal-box{background:#fff;color:#0b1220;border-radius:12px;padding:22px;width:min(520px,95%);max-width:520px;display:flex;flex-direction:column;gap:20px}
 .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
-.options-grid button{width:100%;text-align:left;display:block}
+.options-grid button{height:70px;width:100%;text-align:left;display:block}
 .btn-opt{padding:16px 18px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;transition:transform .12s ease,background .12s ease,box-shadow .12s ease}
 .btn-opt:hover{transform:translateY(-1px);background:var(--accent-2);box-shadow:0 10px 20px rgba(37,99,235,0.18)}
 .modal-help{display:flex;flex-direction:column;gap:12px}
@@ -247,7 +247,7 @@ button:focus{outline:3px solid rgba(37,99,235,0.14);outline-offset:2px}
 }
 /* Status items */
 .status-items{display:flex;gap:12px;align-items:center}
-.status-item{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:8px;font-weight:700;color:var(--card);font-size:13px}
+.status-item{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:8px;font-weight:700;color:var(--card);font-size:18px}
 
 /* Accessibility focus states */
 button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.16);outline-offset:3px}
@@ -262,7 +262,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
 }
 @media (max-width:640px){
   :root{--cell-size:44px;--gap:6px}
-  .page-header{flex-direction: column;height: 30%;}
+  .page-header{flex-direction: column;}
   h1{font-size:18px}
   #board{
   display:grid;
@@ -271,6 +271,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
   .controls{flex-direction:column;align-items:stretch;gap:8px}
   .options-grid{grid-template-columns:1fr}
   .home-card{padding:22px}
+  .home-stats{grid-template-columns:repeat(2,minmax(120px,1fr))}
   .home-actions{grid-template-columns:1fr}
 }
 
@@ -304,6 +305,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
 .event-cards-modal h2 {
   margin: 0;
   color: var(--gold);
+  font-size: 1.5rem;
   text-align: center;
 }
 
@@ -347,7 +349,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
 }
 
 .event-card-label {
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -474,7 +476,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
 .event-card-reveal-text {
     display: block;
     padding: 6px;
-    font-size: 0.85rem;
+    font-size: 1.1rem;
     font-weight: 700;
     line-height: 1.4;
     text-align: center;
