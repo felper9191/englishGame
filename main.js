@@ -575,7 +575,7 @@ async function aplicarEventoCarta(evento) {
     }
 
     mostrarNotificacaoEvento(evento.type, mensagem);
-    atualizarStatus();
+
 }
 // Identidade visual de cada tipo de evento
 const identidadeEventos = {
@@ -628,6 +628,29 @@ const identidadeEventos = {
         categoria: 'movement',
         titulo: 'Recuo',
         icone: '⬇️'
+    },
+    quizCorrect: {
+        categoria: 'positive',
+        titulo: 'Resposta correta',
+        icone: '🎉'
+    },
+
+    quizIncorrect: {
+        categoria: 'negative',
+        titulo: 'Resposta incorreta',
+        icone: '❌'
+    },
+
+    streak3: {
+        categoria: 'positive',
+        titulo: 'Boa sequência',
+        icone: '🔥'
+    },
+
+    streak5: {
+        categoria: 'positive',
+        titulo: 'Sequência incrível',
+        icone: '🏆'
     }
 };
 
@@ -1375,6 +1398,25 @@ const q = pool.splice(index, 1)[0]; // REMOVE a pergunta usada
                   );
                   salvarEstado();
 
+                  mostrarNotificacaoEvento(
+                      'quizCorrect',
+                      `Resposta correta! Você ganhou ${total} pontos.`
+                  );
+
+                  // Notificações de sequência.
+                  if (streak === 3) {
+                      mostrarNotificacaoEvento(
+                          'streak3',
+                          'Incrível! Você acertou 3 questões consecutivas!'
+                      );
+                  }
+
+                  if (streak === 5) {
+                      mostrarNotificacaoEvento(
+                          'streak5',
+                          'Fantástico! Você acertou 5 questões consecutivas!'
+                      );
+                  }
                   await mostrarFeedbackAcerto(q, base, bonus, total);
                 } else {
                     streak = 0;
@@ -1385,6 +1427,10 @@ const q = pool.splice(index, 1)[0]; // REMOVE a pergunta usada
 
                     errosPorMateria[materia] = (errosPorMateria[materia] || 0) + 1;
 
+                    mostrarNotificacaoEvento(
+                        'quizIncorrect',
+                        `Resposta incorreta! Você perdeu uma vida. Vidas restantes: ${jogador.vidas}.`
+                    );
                     await mostrarFeedbackErro(q);
 
                     if (jogador.vidas <= 0) {
