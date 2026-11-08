@@ -263,6 +263,7 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
 @media (max-width:640px){
   :root{--cell-size:44px;--gap:6px}
   .page-header{flex-direction: column;}
+  .header-buttons{gap: 6px}
   h1{font-size:1.8rem}
   #board{
   display:grid;
@@ -367,6 +368,9 @@ button:focus-visible,.btn-opt:focus-visible{outline:3px solid rgba(37,99,235,0.1
 }
 
 @media (max-width: 480px) {
+  .loja-itens span {
+    font-size: 0.92rem;
+  }
   .event-cards-modal {
     padding: 18px 14px;
     gap: 14px;

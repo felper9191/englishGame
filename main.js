@@ -294,23 +294,15 @@ function comprarItem(tipo) {
     atualizarLoja("Pontos insuficientes.");
     return;
   }
-
-
   const resultado = item.comprar?.();
   if (resultado === false) {
     atualizarLoja("Limite atingido.");
     return;
   }
-
-
   jogador.pontos -= precoFinal;
-
-
   salvarEstado();
   atualizarLoja(`${tipo} comprado por ${precoFinal} pts!`);
 }
-
-
 function salvarEstado() {
   try {
     const estado = {
@@ -575,7 +567,7 @@ async function aplicarEventoCarta(evento) {
     }
 
     mostrarNotificacaoEvento(evento.type, mensagem);
-
+    atualizarStatus(mensagem);
 }
 // Identidade visual de cada tipo de evento
 const identidadeEventos = {
@@ -1140,16 +1132,24 @@ function init() {
   window.addEventListener('beforeunload', salvarEstado);
   window.addEventListener('pagehide', salvarEstado);
 
-btnDice.onclick = async () => {
-    btnDice.disabled = true;
-    const dado = Math.floor(Math.random() * 6) + 1;
-    atualizarStatus(`Você tirou ${dado}`);
-    await movePlayer(dado);
-    await runQuiz();
-    await escolherCartaEvento();
+  btnDice.onclick = async () => {
+      btnDice.disabled = true;
 
-    btnDice.disabled = false;
-};
+      const dado = Math.floor(Math.random() * 6) + 1;
+      atualizarStatus(`Você tirou ${dado}`);
+
+      const moduloConcluido = await movePlayer(dado);
+
+      if (moduloConcluido) {
+          btnDice.disabled = false;
+          return;
+      }
+
+      await runQuiz();
+      await escolherCartaEvento();
+
+      btnDice.disabled = false;
+  };
 
   if (!poolPerguntasPorModulo[moduloAtual] || poolPerguntasPorModulo[moduloAtual].length === 0) {
     inicializarPoolPerguntas(moduloAtual);
@@ -1233,13 +1233,13 @@ async function movePlayer(steps) {
         playerPos = 0;
         createBoard();
         setTimeout(updatePlayerPos, 100);
+        salvarEstado();
+        return true; // Indica que o módulo foi concluído
     }
 
     salvarEstado();
+    return false; // Indica que o módulo continua
 }
-
-
-
 
 // 4. LÓGICA
 async function processarCasaEspecial() {
@@ -1248,13 +1248,8 @@ async function processarCasaEspecial() {
 
     while ((evento = casasEspeciais[playerPos])) {
 
-
-
         if (visitadas.has(playerPos)) break;
         visitadas.add(playerPos);
-
-
-
         if (evento.type === 'luck' || evento.type === 'badLuck') {
             await movePlayer(evento.val);
         }
@@ -1264,9 +1259,6 @@ async function processarCasaEspecial() {
         else if (evento.type === 'ganhaVida') {
             jogador.vidas = Math.min(MAX_VIDAS, jogador.vidas + 1);
         }
-
-
-
         else if (evento.type === 'perdeVida') {
             jogador.vidas--;
             if (jogador.vidas <= 0) {
@@ -1301,9 +1293,6 @@ else if (evento.type === 'loja') {
         if (evento.type !== 'quiz') {
             atualizarStatus(evento.msg || "");
         }
-
-
-
     }
     salvarEstado();
 }
@@ -1585,10 +1574,6 @@ function fecharDashboard() {
     dashboardOverlay.style.display = 'none';
   }
 }
-
-
-
-
 function atualizarStatus(mensagem = null) {
   // atualizar a linha de status (parágrafo)
   if (statusEl && mensagem !== null) {
@@ -1610,10 +1595,6 @@ function atualizarStatus(mensagem = null) {
   atualizarResumoInicial();
   salvarEstado();
 }
-
-
-
-
 // Iniciar
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);
