@@ -39,6 +39,7 @@ const PESO_MAX = 2.0;
 const PASSO_PESO = 0.5;
 const MAX_VIDAS = 5;
 const MAX_AJUDA = 3;
+let jogoEncerrado = false;
 
 // Estado do jogador
 const jogador = {
@@ -260,12 +261,26 @@ function fecharModalSaida() {
 }
 
 function voltarAoMenuInicial() {
+  salvarEstado();
   fecharModalSaida();
   fecharLoja();
   fecharDashboard();
   mostrarTelaInicial();
   if (btnDice) btnDice.disabled = true;
   atualizarStatus('Você voltou ao menu inicial.');
+}
+
+function mostrarGameOver() {
+  jogoEncerrado = true;
+  if (btnDice) btnDice.disabled = true;
+  limparEstadoSalvo();
+  ocultarOverlay('modal-overlay');
+  ocultarOverlay('event-cards-overlay');
+  ocultarOverlay('loja-overlay');
+
+  const pontuacao = document.getElementById('game-over-pontos');
+  if (pontuacao) pontuacao.innerText = jogador.pontos;
+  mostrarOverlay('game-over-overlay');
 }
 
 function sairDaAplicacao() {
@@ -303,7 +318,18 @@ function comprarItem(tipo) {
   salvarEstado();
   atualizarLoja(`${tipo} comprado por ${precoFinal} pts!`);
 }
+
+function atualizarBotaoContinuar(disponivel) {
+  const btnContinuar = document.getElementById('btn-continuar');
+  if (btnContinuar) btnContinuar.hidden = !disponivel;
+}
+
 function salvarEstado() {
+  if (jogador.vidas <= 0) {
+    limparEstadoSalvo();
+    return;
+  }
+
   try {
     const estado = {
       playerPos,
@@ -337,6 +363,7 @@ function salvarEstado() {
     };
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+    atualizarBotaoContinuar(true);
   } catch (error) {
     console.warn('Não foi possível salvar o estado:', error);
   }
@@ -350,13 +377,19 @@ function carregarEstado() {
     const estado = JSON.parse(raw);
     if (!estado) return false;
 
+    const vidasSalvas = Number(estado.jogador?.vidas ?? 3);
+    if (vidasSalvas <= 0) {
+      limparEstadoSalvo();
+      return false;
+    }
+
     playerPos = Number(estado.playerPos ?? 0);
     moduloAtual = Number(estado.moduloAtual ?? 1);
     streak = Number(estado.streak ?? 0);
     pesoAtual = Number(estado.pesoAtual ?? 1.0);
     maiorStreak = Number(estado.maiorStreak ?? 0);
 
-    jogador.vidas = Number(estado.jogador?.vidas ?? 3);
+    jogador.vidas = vidasSalvas;
     jogador.pontos = Number(estado.jogador?.pontos ?? 0);
     jogador.ajudas.eliminar = Number(estado.jogador?.ajudas?.eliminar ?? 0);
     jogador.ajudas.pular = Number(estado.jogador?.ajudas?.pular ?? 0);
@@ -391,6 +424,7 @@ function carregarEstado() {
 function limparEstadoSalvo() {
   try {
     localStorage.removeItem(STORAGE_KEY);
+    atualizarBotaoContinuar(false);
   } catch (error) {
     console.warn('Não foi possível limpar o estado salvo:', error);
   }
@@ -513,8 +547,7 @@ async function aplicarEventoCarta(evento) {
 
         if (jogador.vidas <= 0) {
             atualizarStatus("GAME OVER!");
-            alert("GAME OVER!");
-            location.reload();
+            mostrarGameOver();
             return;
         }
     }
@@ -1016,6 +1049,8 @@ function atualizarResumoInicial() {
 }
 
 function reiniciarJogo() {
+  jogoEncerrado = false;
+  ocultarOverlay('game-over-overlay');
   playerPos = 0;
   moduloAtual = 1;
   streak = 0;
@@ -1055,6 +1090,7 @@ function init() {
   homeOverlay = document.getElementById('home-overlay');
 
   const btnNovoJogo = document.getElementById('btn-novo-jogo');
+  const btnGameOverNovoJogo = document.getElementById('btn-game-over-novo-jogo');
   const btnContinuar = document.getElementById('btn-continuar');
   const btnEstatisticasHome = document.getElementById('btn-estatisticas-home');
   const btnConfiguracoesHome = document.getElementById('btn-configuracoes-home');
@@ -1063,6 +1099,8 @@ function init() {
   const btnSairApp = document.getElementById('btn-sair-app');
 
   const temEstadoSalvo = carregarEstado();
+  atualizarBotaoContinuar(temEstadoSalvo);
+
   if (temEstadoSalvo) {
     const homeStatus = document.getElementById('home-status');
     if (homeStatus) {
@@ -1071,6 +1109,7 @@ function init() {
   }
 
   if (btnNovoJogo) btnNovoJogo.addEventListener('click', reiniciarJogo);
+  if (btnGameOverNovoJogo) btnGameOverNovoJogo.addEventListener('click', reiniciarJogo);
   if (btnContinuar) btnContinuar.addEventListener('click', () => {
     fecharTelaInicial();
     if (btnDice) btnDice.disabled = false;
@@ -1133,6 +1172,7 @@ function init() {
   window.addEventListener('pagehide', salvarEstado);
 
   btnDice.onclick = async () => {
+      if (jogoEncerrado) return;
       btnDice.disabled = true;
 
       const dado = Math.floor(Math.random() * 6) + 1;
@@ -1146,7 +1186,9 @@ function init() {
       }
 
       await runQuiz();
+      if (jogoEncerrado) return;
       await escolherCartaEvento();
+      if (jogoEncerrado) return;
 
       btnDice.disabled = false;
   };
@@ -1262,8 +1304,8 @@ async function processarCasaEspecial() {
         else if (evento.type === 'perdeVida') {
             jogador.vidas--;
             if (jogador.vidas <= 0) {
-                alert("GAME OVER");
-                location.reload();
+                mostrarGameOver();
+                return;
             }
         }
         else if (evento.type === 'ganhaEliminar') {
@@ -1423,8 +1465,8 @@ const q = pool.splice(index, 1)[0]; // REMOVE a pergunta usada
                     await mostrarFeedbackErro(q);
 
                     if (jogador.vidas <= 0) {
-                        alert("GAME OVER!");
-                        location.reload();
+                        mostrarGameOver();
+                        resolve();
                         return;
                     }
                 }
