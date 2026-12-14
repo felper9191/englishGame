@@ -1091,6 +1091,7 @@ function init() {
 
   const btnNovoJogo = document.getElementById('btn-novo-jogo');
   const btnGameOverNovoJogo = document.getElementById('btn-game-over-novo-jogo');
+  const btnGameOverEstatisticas = document.getElementById('btn-game-over-estatisticas');
   const btnContinuar = document.getElementById('btn-continuar');
   const btnEstatisticasHome = document.getElementById('btn-estatisticas-home');
   const btnConfiguracoesHome = document.getElementById('btn-configuracoes-home');
@@ -1110,6 +1111,7 @@ function init() {
 
   if (btnNovoJogo) btnNovoJogo.addEventListener('click', reiniciarJogo);
   if (btnGameOverNovoJogo) btnGameOverNovoJogo.addEventListener('click', reiniciarJogo);
+  if (btnGameOverEstatisticas) btnGameOverEstatisticas.addEventListener('click', abrirDashboard);
   if (btnContinuar) btnContinuar.addEventListener('click', () => {
     fecharTelaInicial();
     if (btnDice) btnDice.disabled = false;
