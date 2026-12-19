@@ -1,2 +1,2 @@
 # englishGame
-Um jogo para aprimorar o aprendizado em inglês
+Um jogo de tabuleiro para aprimorar o aprendizado em inglês
