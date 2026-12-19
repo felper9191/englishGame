@@ -7,7 +7,6 @@ let moduloAtual = 1;
 let streak = 0;
 let pesoAtual = 1.0;
 let poolPerguntasPorModulo = {};
-const errosPorMateria = {};
 let maiorStreak = 0;
 
 // Sistema de Estatísticas de Desempenho
@@ -345,7 +344,6 @@ function salvarEstado() {
           pular: jogador.ajudas.pular
         }
       },
-      errosPorMateria: { ...errosPorMateria },
       estatisticas: {
         totalPerguntas: estatisticas.totalPerguntas,
         acertosPorMateria: { ...estatisticas.acertosPorMateria },
@@ -393,11 +391,6 @@ function carregarEstado() {
     jogador.pontos = Number(estado.jogador?.pontos ?? 0);
     jogador.ajudas.eliminar = Number(estado.jogador?.ajudas?.eliminar ?? 0);
     jogador.ajudas.pular = Number(estado.jogador?.ajudas?.pular ?? 0);
-
-    Object.keys(errosPorMateria).forEach(chave => delete errosPorMateria[chave]);
-    Object.entries(estado.errosPorMateria || {}).forEach(([chave, valor]) => {
-      errosPorMateria[chave] = valor;
-    });
 
     estatisticas.totalPerguntas = Number(estado.estatisticas?.totalPerguntas ?? 0);
     estatisticas.acertosPorMateria = { ...(estado.estatisticas?.acertosPorMateria || {}) };
@@ -954,8 +947,11 @@ function rastrearDesempenho(pergunta, acertou) {
   estatisticas.totalPerguntas++;
 
   // Rastrear por matéria
-  if (!estatisticas.acertosPorMateria[pergunta.materia]) {
+  // Só inicializa se a chave ainda não existe (0 é um valor válido, não "ausente")
+  if (estatisticas.acertosPorMateria[pergunta.materia] === undefined) {
     estatisticas.acertosPorMateria[pergunta.materia] = 0;
+  }
+  if (estatisticas.errosPorMateria[pergunta.materia] === undefined) {
     estatisticas.errosPorMateria[pergunta.materia] = 0;
   }
 
@@ -966,8 +962,10 @@ function rastrearDesempenho(pergunta, acertou) {
   }
 
   // Rastrear por módulo
-  if (!estatisticas.acertosPorModulo[pergunta.modulo]) {
+  if (estatisticas.acertosPorModulo[pergunta.modulo] === undefined) {
     estatisticas.acertosPorModulo[pergunta.modulo] = 0;
+  }
+  if (estatisticas.errosPorModulo[pergunta.modulo] === undefined) {
     estatisticas.errosPorModulo[pergunta.modulo] = 0;
   }
 
@@ -1057,7 +1055,6 @@ function reiniciarJogo() {
   pesoAtual = 1.0;
   poolPerguntasPorModulo = {};
 
-  Object.keys(errosPorMateria).forEach(chave => delete errosPorMateria[chave]);
   Object.keys(jogador.ajudas).forEach(chave => { jogador.ajudas[chave] = 0; });
   jogador.vidas = 3;
   jogador.pontos = 0;
@@ -1455,11 +1452,8 @@ const q = pool.splice(index, 1)[0]; // REMOVE a pergunta usada
                     streak = 0;
                     jogador.vidas--;
                     rastrearDesempenho(q, false);
+                    salvarEstado();
                     atualizarStatus(`Incorreto! Vidas restantes: ${jogador.vidas}`);
-                    const materia = q.materia;
-
-                    errosPorMateria[materia] = (errosPorMateria[materia] || 0) + 1;
-
                     mostrarNotificacaoEvento(
                         'quizIncorrect',
                         `Resposta incorreta! Você perdeu uma vida. Vidas restantes: ${jogador.vidas}.`
