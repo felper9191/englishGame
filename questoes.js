@@ -986,6 +986,142 @@ const perguntas = [
   nivel: "Médio",
   materia: "Grau Comparativo"
 },
+{
+questao: "Complete com o pronome correto: ______ am from Brazil, and my brother is from Portugal.",
+opcoes: ["he", "I", "we", "they"],
+correta: 1,
+modulo: 1,
+nivel: "fácil",
+materia: "Pronomes sujeito"
+},
+{
+questao: "Substitua o termo destacado pelo pronome reto adequado: Sarah and I are going to the cinema tonight.",
+opcoes: ["they", "I", "we", "she"],
+correta: 2,
+modulo: 1,
+nivel: "médio",
+materia: "Pronomes sujeito"
+},
+{
+questao: "Qual pronome encaixa melhor na frase: Look at that dog. ____ is very friendly.",
+opcoes: ["he", "I", "they", "it"],
+correta: 3,
+modulo: 1,
+nivel: "médio",
+materia: "Pronomes sujeito"
+},
+{
+questao: "Que alternativa substitui corretamente o termo em parênteses: (The cats) are drinking milk.",
+opcoes: ["it", "he", "we", "they"],
+correta: 3,
+modulo: 1,
+nivel: "médio",
+materia: "Pronomes sujeito"
+},
+{
+questao: "Escolha a frase correta quanto ao uso do subject pronoun:",
+opcoes: ["Me and John are late", "Her is a great teacher", "She works at a bank", "Us live near the park"],
+correta: 2,
+modulo: 1,
+nivel: "médio",
+materia: "Pronomes sujeito"
+},
+{
+questao: "Complete corretamente: ________ young woman wearing ________ white dress came into the store.",
+opcoes: ["a - an", "an - an", "a - a", "an - a"],
+correta: 2,
+modulo: 1,
+nivel: "médio",
+materia: "Artigos"
+},
+{
+questao: "Preencha com os artigos: 'a', 'an' ou 'the': I saw _____ girl in ____ restaurant that I used to go with my parents. She wore ___ yellow shirt and ____ old black skirt.",
+opcoes: ["a, the, an, a", "a, the, a, an", "a, the, an, a", "a, an, the, a"],
+correta: 1,
+modulo: 1,
+nivel: "difícil",
+materia: "Artigos"
+},
+{
+  questao: "Complete corretamente: ________ honest man helped ________ old lady cross the street.",
+  opcoes: ["A - a", "An - an", "A - an", "An - a"],
+  correta: 1,
+  modulo: 1,
+  nivel: "médio",
+  materia: "Artigos"
+},
+{
+  questao: "Preencha com os artigos: 'a', 'an' ou 'the': I bought _____ book yesterday. _____ book is about _____ interesting historical event.",
+  opcoes: ["a, The, an", "an, A, the", "the, The, a", "a, A, an"],
+  correta: 0,
+  modulo: 1,
+  nivel: "médio",
+  materia: "Artigos"
+},
+{
+  questao: "Complete corretamente: My father is ________ engineer and my mother is ________ university professor.",
+  opcoes: ["a - an", "an - a", "the - an", "an - the"],
+  correta: 1,
+  modulo: 1,
+  nivel: "médio",
+  materia: "Artigos"
+},
+{
+  questao: "Preencha com os artigos: 'a', 'an' ou 'the': We visited _____ Eiffel Tower during our trip to Paris. It was _____ amazing experience!",
+  opcoes: ["a, an", "an, the", "the, an", "the, a"],
+  correta: 2,
+  modulo: 1,
+  nivel: "médio",
+  materia: "Artigos"
+},
+{
+  questao: "Complete corretamente: She wants to become ________ actress and work in ________ famous Hollywood movie.",
+  opcoes: ["a - a", "an - a", "an - an", "the - a"],
+  correta: 1,
+  modulo: 1,
+  nivel: "médio",
+  materia: "Artigos"
+},
+{
+  questao: "Preencha com os artigos: 'a', 'an' ou 'the': Last weekend, we went to _____ beach near our house. _____ weather was wonderful, and we saw _____ unusual bird.",
+  opcoes: ["the, The, an", "a, A, a", "the, A, a", "a, The, an"],
+  correta: 0,
+  modulo: 1,
+  nivel: "difícil",
+  materia: "Artigos"
+},
+{
+  questao: "Complete corretamente: ________ European tourist asked me for directions to ________ nearest hotel.",
+  opcoes: ["An - a", "A - the", "The - an", "An - the"],
+  correta: 1,
+  modulo: 1,
+  nivel: "difícil",
+  materia: "Artigos"
+},
+{
+  questao: "Preencha com os artigos: 'a', 'an' ou 'the': My sister adopted _____ dog and _____ cat. _____ dog is very playful, but _____ cat is quite quiet.",
+  opcoes: ["a, a, The, the", "an, a, A, the", "a, an, The, a", "the, a, A, an"],
+  correta: 0,
+  modulo: 1,
+  nivel: "difícil",
+  materia: "Artigos"
+},
+{
+  questao: "Complete corretamente: He waited for ________ hour before taking ________ bus to the airport.",
+  opcoes: ["a - a", "an - the", "a - the", "an - an"],
+  correta: 1,
+  modulo: 1,
+  nivel: "difícil",
+  materia: "Artigos"
+},
+{
+  questao: "Preencha com os artigos: 'a', 'an' ou 'the': _____ sun rises in _____ east. Yesterday, I watched _____ beautiful sunrise from my bedroom window.",
+  opcoes: ["The, the, a", "A, an, the", "The, an, a", "An, the, an"],
+  correta: 0,
+  modulo: 1,
+  nivel: "difícil",
+  materia: "Artigos"
+},
 ];
 
 export default perguntas;
