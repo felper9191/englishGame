@@ -1,209 +1,209 @@
 const perguntas = [
   {
-    "questao": "Marque a alternativa que está no Simple Present:",
-    "opcoes": ["She is studying now.", "They play tennis every Saturday.", "He has finished his work.", "We will travel tomorrow."],
-    "correta": 1,
-    "modulo": 1,
-    "nivel": "Fácil",
-    "materia": "Simple Present"
+    questao: "Marque a alternativa que está no Simple Present:",
+    opcoes: ["She is studying now.", "They play tennis every Saturday.", "He has finished his work.", "We will travel tomorrow."],
+    correta: 1,
+    modulo: 1,
+    nivel: "Fácil",
+    materia: "Simple Present"
   },
   {
-    "questao": "Complete a frase com o verbo no Simple Present: My father ___ to work by bus.",
-    "opcoes": ["go", "goes", "going", "went"],
-    "correta": 1,
-    "modulo": 1,
-    "nivel": "Fácil",
-    "materia": "Simple Present"
+    questao: "Complete a frase com o verbo no Simple Present: My father ___ to work by bus.",
+    opcoes: ["go", "goes", "going", "went"],
+    correta: 1,
+    modulo: 1,
+    nivel: "Fácil",
+    materia: "Simple Present"
   },
   {
-    "questao": "Assinale a frase correta de acordo com o Simple Present:",
-    "opcoes": ["She work in a hospital.", "She working in a hospital.", "She works in a hospital.", "She worked in a hospital."],
-    "correta": 2,
-    "modulo": 1,
-    "nivel": "Médio",
-    "materia": "Simple Present"
+    questao: "Assinale a frase correta de acordo com o Simple Present:",
+    opcoes: ["She work in a hospital.", "She working in a hospital.", "She works in a hospital.", "She worked in a hospital."],
+    correta: 2,
+    modulo: 1,
+    nivel: "Médio",
+    materia: "Simple Present"
   },
   {
-    "questao": "Escolha a alternativa que indica uma rotina:",
-    "opcoes": ["I am watching TV now.", "I watched TV yesterday.", "I watch TV every night.", "I will watch TV later."],
-    "correta": 2,
-    "modulo": 1,
-    "nivel": "Fácil",
-    "materia": "Simple Present"
+    questao: "Escolha a alternativa que indica uma rotina:",
+    opcoes: ["I am watching TV now.", "I watched TV yesterday.", "I watch TV every night.", "I will watch TV later."],
+    correta: 2,
+    modulo: 1,
+    nivel: "Fácil",
+    materia: "Simple Present"
   },
   {
-    "questao": "Marque a frase que expressa um fato geral:",
-    "opcoes": ["The sun rises in the east.", "The sun is rising now.", "The sun rose yesterday.", "The sun will rise tomorrow."],
-    "correta": 0,
-    "modulo": 1,
-    "nivel": "Fácil",
-    "materia": "Simple Present"
+    questao: "Marque a frase que expressa um fato geral:",
+    opcoes: ["The sun rises in the east.", "The sun is rising now.", "The sun rose yesterday.", "The sun will rise tomorrow."],
+    correta: 0,
+    modulo: 1,
+    nivel: "Fácil",
+    materia: "Simple Present"
   },
   {
-    "questao": "Complete a frase usando o Simple Present: Dogs ___ a lot.",
-    "opcoes": ["barks", "barking", "bark", "barked"],
-    "correta": 2,
-    "modulo": 1,
-    "nivel": "Fácil",
-    "materia": "Simple Present"
+    questao: "Complete a frase usando o Simple Present: Dogs ___ a lot.",
+    opcoes: ["barks", "barking", "bark", "barked"],
+    correta: 2,
+    modulo: 1,
+    nivel: "Fácil",
+    materia: "Simple Present"
   },
   {
-    "questao": "Qual alternativa apresenta erro no uso do Simple Present?",
-    "opcoes": ["He likes pizza.", "We live near the school.", "She go to bed early.", "They study English."],
-    "correta": 2,
-    "modulo": 1,
-    "nivel": "Médio",
-    "materia": "Simple Present"
+    questao: "Qual alternativa apresenta erro no uso do Simple Present?",
+    opcoes: ["He likes pizza.", "We live near the school.", "She go to bed early.", "They study English."],
+    correta: 2,
+    modulo: 1,
+    nivel: "Médio",
+    materia: "Simple Present"
   },
   {
-    "questao": "Escolha a forma correta do verbo entre parênteses: My sister ___ (study) English every day.",
-    "opcoes": ["study", "studies", "studying", "studied"],
-    "correta": 1,
-    "modulo": 1,
-    "nivel": "Fácil",
-    "materia": "Simple Present"
+    questao: "Escolha a forma correta do verbo entre parênteses: My sister ___ (study) English every day.",
+    opcoes: ["study", "studies", "studying", "studied"],
+    correta: 1,
+    modulo: 1,
+    nivel: "Fácil",
+    materia: "Simple Present"
   },
   {
-    "questao": "Marque a alternativa que completa corretamente: I usually ___ coffee in the morning.",
-    "opcoes": ["drinks", "drinking", "drank", "drink"],
-    "correta": 3,
-    "modulo": 1,
-    "nivel": "Fácil",
-    "materia": "Simple Present"
+    questao: "Marque a alternativa que completa corretamente: I usually ___ coffee in the morning.",
+    opcoes: ["drinks", "drinking", "drank", "drink"],
+    correta: 3,
+    modulo: 1,
+    nivel: "Fácil",
+    materia: "Simple Present"
   },
   {
-    "questao": "Identifique a frase que NÃO está no Simple Present:",
-    "opcoes": ["He works on Sundays.", "We need help.", "She is reading a book.", "They live in Brazil."],
-    "correta": 2,
-    "modulo": 1,
-    "nivel": "Médio",
-    "materia": "Simple Present"
+    questao: "Identifique a frase que NÃO está no Simple Present:",
+    opcoes: ["He works on Sundays.", "We need help.", "She is reading a book.", "They live in Brazil."],
+    correta: 2,
+    modulo: 1,
+    nivel: "Médio",
+    materia: "Simple Present"
   },
   
   {
-  "questao": "Qual alternativa contém um pronome pessoal?",
-  "opcoes": ["Me", "She", "His", "Them"],
-  "correta": 2,
-  "modulo": 2,
-  "nivel": "Médio",
-  "materia": "Pronomes Pessoais"
+  questao: "Qual alternativa contém um pronome pessoal?",
+  opcoes: ["Me", "She", "His", "Them"],
+  correta: 2,
+  modulo: 2,
+  nivel: "Médio",
+  materia: "Pronomes Pessoais"
 },
   {
-  "questao": "Qual alternativa usa corretamente um adjetivo em inglês?",
-  "opcoes": ["She has hair long.", "She has long hair.", "She has hair longs.", "She has a longly hair."],
-  "correta": 1,
-  "modulo": 2,
-  "nivel": "Médio",
-  "materia": "Adjetivos em Inglês"
+  questao: "Qual alternativa usa corretamente um adjetivo em inglês?",
+  opcoes: ["She has hair long.", "She has long hair.", "She has hair longs.", "She has a longly hair."],
+  correta: 1,
+  modulo: 2,
+  nivel: "Médio",
+  materia: "Adjetivos em Inglês"
 },
 {
-  "questao": "Choose the alternative that correctly completes the sentences, both in meaning and in grammar: 'Today is __________ than yesterday, but still __________ than last week.'",
-  "opcoes": ["hot - cold", "hotter - colder", "the hottest - the coldest", "more hot - more cold"],
-  "correta": 1,
-  "modulo": 2,
-  "nivel": "Médio",
-  "materia": "Adjetivos em Inglês"
+  questao: "Choose the alternative that correctly completes the sentences, both in meaning and in grammar: 'Today is __________ than yesterday, but still __________ than last week.'",
+  opcoes: ["hot - cold", "hotter - colder", "the hottest - the coldest", "more hot - more cold"],
+  correta: 1,
+  modulo: 2,
+  nivel: "Médio",
+  materia: "Adjetivos em Inglês"
 },
 {
-  "questao": "Em inglês, os adjetivos geralmente vêm:",
-  "opcoes": ["Depois do substantivo", "Antes do substantivo", "No final da frase", "Entre o verbo e o sujeito"],
-  "correta": 1,
-  "modulo": 2,
-  "nivel": "Médio",
-  "materia": "Adjetivos em Inglês"
+  questao: "Em inglês, os adjetivos geralmente vêm:",
+  opcoes: ["Depois do substantivo", "Antes do substantivo", "No final da frase", "Entre o verbo e o sujeito"],
+  correta: 1,
+  modulo: 2,
+  nivel: "Médio",
+  materia: "Adjetivos em Inglês"
 },
 {
-  "questao": "Complete corretamente: I don't like this shirt. I want ___ one.",
-  "opcoes": ["other", "another", "others", "the other"],
-  "correta": 1,
-  "modulo": 2,
-  "nivel": "Médio",
-  "materia": "Other x Another"
+  questao: "Complete corretamente: I don't like this shirt. I want ___ one.",
+  opcoes: ["other", "another", "others", "the other"],
+  correta: 1,
+  modulo: 2,
+  nivel: "Médio",
+  materia: "Other x Another"
 },
 {
-  "questao": "Qual frase está correta?",
-  "opcoes": [
+  questao: "Qual frase está correta?",
+  opcoes: [
     "Can I have other apple?",
     "Can I have another apple?",
     "Can I have others apple?",
     "Can I have the another apple?"
   ],
-  "correta": 1,
-  "modulo": 2,
-  "nivel": "Médio",
-  "materia": "Other x Another"
+  correta: 1,
+  modulo: 2,
+  nivel: "Médio",
+  materia: "Other x Another"
 },
 {
-  "questao": "Complete a frase com a forma plural correta: I have two ___ on my desk.",
-    "opcoes": ["book", "books", "bookes", "bok"],
-    "correta": 1,
-    "modulo": 2,
-    "nivel": "Fácil",
-    "materia": "Plural Nouns"
+  questao: "Complete a frase com a forma plural correta: I have two ___ on my desk.",
+    opcoes: ["book", "books", "bookes", "bok"],
+    correta: 1,
+    modulo: 2,
+    nivel: "Fácil",
+    materia: "Plural Nouns"
   },
   {
-    "questao": "Marque a alternativa que apresenta apenas substantivos incontáveis:",
-    "opcoes": ["milk, water, rice", "apple, orange, banana", "cat, dog, mouse", "chair, table, lamp"],
-    "correta": 0,
-    "modulo": 2,
-    "nivel": "Fácil",
-    "materia": "Countable and Uncountable Nouns"
+    questao: "Marque a alternativa que apresenta apenas substantivos incontáveis:",
+    opcoes: ["milk, water, rice", "apple, orange, banana", "cat, dog, mouse", "chair, table, lamp"],
+    correta: 0,
+    modulo: 2,
+    nivel: "Fácil",
+    materia: "Countable and Uncountable Nouns"
   },
   {
-    "questao": "Qual é o plural correto de “child”?",
-    "opcoes": ["childs", "children", "childes", "childrens"],
-    "correta": 1,
-    "modulo": 2,
-    "nivel": "Fácil",
-    "materia": "Plural Nouns"
+    questao: "Qual é o plural correto de “child”?",
+    opcoes: ["childs", "children", "childes", "childrens"],
+    correta: 1,
+    modulo: 2,
+    nivel: "Fácil",
+    materia: "Plural Nouns"
   },
   {
-    "questao": "Complete a frase usando a forma correta do substantivo: There are many ___ in the garden.",
-    "opcoes": ["flower", "flowers", "flovers", "flours"],
-    "correta": 1,
-    "modulo": 2,
-    "nivel": "Fácil",
-    "materia": "Plural Nouns"
+    questao: "Complete a frase usando a forma correta do substantivo: There are many ___ in the garden.",
+    opcoes: ["flower", "flowers", "flovers", "flours"],
+    correta: 1,
+    modulo: 2,
+    nivel: "Fácil",
+    materia: "Plural Nouns"
   },
   {
-    "questao": "Assinale a alternativa correta sobre contáveis e incontáveis:",
-    "opcoes": ["I have some sugar. (contável)", "I have some apples. (contável)", "I have some water. (contável)", "I have some furniture. (contável)"],
-    "correta": 1,
-    "modulo": 2,
-    "nivel": "Médio",
-    "materia": "Countable and Uncountable Nouns"
+    questao: "Assinale a alternativa correta sobre contáveis e incontáveis:",
+    opcoes: ["I have some sugar. (contável)", "I have some apples. (contável)", "I have some water. (contável)", "I have some furniture. (contável)"],
+    correta: 1,
+    modulo: 2,
+    nivel: "Médio",
+    materia: "Countable and Uncountable Nouns"
   },
   {
-    "questao": "Escolha a forma plural correta de “mouse”:",
-    "opcoes": ["mouses", "mice", "mices", "mouse"],
-    "correta": 1,
-    "modulo": 2,
-    "nivel": "Médio",
-    "materia": "Plural Nouns"
+    questao: "Escolha a forma plural correta de “mouse”:",
+    opcoes: ["mouses", "mice", "mices", "mouse"],
+    correta: 1,
+    modulo: 2,
+    nivel: "Médio",
+    materia: "Plural Nouns"
   },
   {
-    "questao": "Marque a alternativa que está ERRADA:",
-    "opcoes": ["I need some informations about the trip.", "I need some information about the trip.", "I need some water.", "I need some bread."],
-    "correta": 0,
-    "modulo": 2,
-    "nivel": "Médio",
-    "materia": "Countable and Uncountable Nouns"
+    questao: "Marque a alternativa que está ERRADA:",
+    opcoes: ["I need some informations about the trip.", "I need some information about the trip.", "I need some water.", "I need some bread."],
+    correta: 0,
+    modulo: 2,
+    nivel: "Médio",
+    materia: "Countable and Uncountable Nouns"
   },
   {
-    "questao": "Complete com 'much' ou 'many': How ___ books do you have?",
-    "opcoes": ["much", "many", "a lot", "some"],
-    "correta": 1,
-    "modulo": 2,
-    "nivel": "Fácil",
-    "materia": "Countable and Uncountable Nouns"
+    questao: "Complete com 'much' ou 'many': How ___ books do you have?",
+    opcoes: ["much", "many", "a lot", "some"],
+    correta: 1,
+    modulo: 2,
+    nivel: "Fácil",
+    materia: "Countable and Uncountable Nouns"
   },
   {
-    "questao": "Escolha a alternativa correta: I don’t have ___ money.",
-    "opcoes": ["many", "much", "few", "a few"],
-    "correta": 1,
-    "modulo": 2,
-    "nivel": "Fácil",
-    "materia": "Countable and Uncountable Nouns"
+    questao: "Escolha a alternativa correta: I don’t have ___ money.",
+    opcoes: ["many", "much", "few", "a few"],
+    correta: 1,
+    modulo: 2,
+    nivel: "Fácil",
+    materia: "Countable and Uncountable Nouns"
   },
   {
   questao: "Complete: There ___ two cats in the room.",
@@ -991,7 +991,7 @@ questao: "Complete com o pronome correto: ______ am from Brazil, and my brother 
 opcoes: ["he", "I", "we", "they"],
 correta: 1,
 modulo: 1,
-nivel: "fácil",
+nivel: "Fácil",
 materia: "Pronomes sujeito"
 },
 {
@@ -999,7 +999,7 @@ questao: "Substitua o termo destacado pelo pronome reto adequado: Sarah and I ar
 opcoes: ["they", "I", "we", "she"],
 correta: 2,
 modulo: 1,
-nivel: "médio",
+nivel: "Médio",
 materia: "Pronomes sujeito"
 },
 {
@@ -1007,7 +1007,7 @@ questao: "Qual pronome encaixa melhor na frase: Look at that dog. ____ is very f
 opcoes: ["he", "I", "they", "it"],
 correta: 3,
 modulo: 1,
-nivel: "médio",
+nivel: "Médio",
 materia: "Pronomes sujeito"
 },
 {
@@ -1015,7 +1015,7 @@ questao: "Que alternativa substitui corretamente o termo em parênteses: (The ca
 opcoes: ["it", "he", "we", "they"],
 correta: 3,
 modulo: 1,
-nivel: "médio",
+nivel: "Médio",
 materia: "Pronomes sujeito"
 },
 {
@@ -1023,7 +1023,7 @@ questao: "Escolha a frase correta quanto ao uso do subject pronoun:",
 opcoes: ["Me and John are late", "Her is a great teacher", "She works at a bank", "Us live near the park"],
 correta: 2,
 modulo: 1,
-nivel: "médio",
+nivel: "Médio",
 materia: "Pronomes sujeito"
 },
 {
@@ -1031,15 +1031,15 @@ questao: "Complete corretamente: ________ young woman wearing ________ white dre
 opcoes: ["a - an", "an - an", "a - a", "an - a"],
 correta: 2,
 modulo: 1,
-nivel: "médio",
+nivel: "Médio",
 materia: "Artigos"
 },
 {
 questao: "Preencha com os artigos: 'a', 'an' ou 'the': I saw _____ girl in ____ restaurant that I used to go with my parents. She wore ___ yellow shirt and ____ old black skirt.",
-opcoes: ["a, the, an, a", "a, the, a, an", "a, the, an, a", "a, an, the, a"],
+opcoes: ["a, the, an, a", "a, the, a, an", "an, the, a, an", "a, an, the, a"],
 correta: 1,
 modulo: 1,
-nivel: "difícil",
+nivel: "Difícil",
 materia: "Artigos"
 },
 {
@@ -1047,7 +1047,7 @@ materia: "Artigos"
   opcoes: ["A - a", "An - an", "A - an", "An - a"],
   correta: 1,
   modulo: 1,
-  nivel: "médio",
+  nivel: "Médio",
   materia: "Artigos"
 },
 {
@@ -1055,7 +1055,7 @@ materia: "Artigos"
   opcoes: ["a, The, an", "an, A, the", "the, The, a", "a, A, an"],
   correta: 0,
   modulo: 1,
-  nivel: "médio",
+  nivel: "Médio",
   materia: "Artigos"
 },
 {
@@ -1063,7 +1063,7 @@ materia: "Artigos"
   opcoes: ["a - an", "an - a", "the - an", "an - the"],
   correta: 1,
   modulo: 1,
-  nivel: "médio",
+  nivel: "Médio",
   materia: "Artigos"
 },
 {
@@ -1071,7 +1071,7 @@ materia: "Artigos"
   opcoes: ["a, an", "an, the", "the, an", "the, a"],
   correta: 2,
   modulo: 1,
-  nivel: "médio",
+  nivel: "Médio",
   materia: "Artigos"
 },
 {
@@ -1079,7 +1079,7 @@ materia: "Artigos"
   opcoes: ["a - a", "an - a", "an - an", "the - a"],
   correta: 1,
   modulo: 1,
-  nivel: "médio",
+  nivel: "Médio",
   materia: "Artigos"
 },
 {
@@ -1087,7 +1087,7 @@ materia: "Artigos"
   opcoes: ["the, The, an", "a, A, a", "the, A, a", "a, The, an"],
   correta: 0,
   modulo: 1,
-  nivel: "difícil",
+  nivel: "Difícil",
   materia: "Artigos"
 },
 {
@@ -1095,7 +1095,7 @@ materia: "Artigos"
   opcoes: ["An - a", "A - the", "The - an", "An - the"],
   correta: 1,
   modulo: 1,
-  nivel: "difícil",
+  nivel: "Difícil",
   materia: "Artigos"
 },
 {
@@ -1103,7 +1103,7 @@ materia: "Artigos"
   opcoes: ["a, a, The, the", "an, a, A, the", "a, an, The, a", "the, a, A, an"],
   correta: 0,
   modulo: 1,
-  nivel: "difícil",
+  nivel: "Difícil",
   materia: "Artigos"
 },
 {
@@ -1111,7 +1111,7 @@ materia: "Artigos"
   opcoes: ["a - a", "an - the", "a - the", "an - an"],
   correta: 1,
   modulo: 1,
-  nivel: "difícil",
+  nivel: "Difícil",
   materia: "Artigos"
 },
 {
@@ -1119,7 +1119,7 @@ materia: "Artigos"
   opcoes: ["The, the, a", "A, an, the", "The, an, a", "An, the, an"],
   correta: 0,
   modulo: 1,
-  nivel: "difícil",
+  nivel: "Difícil",
   materia: "Artigos"
 },
 ];
